@@ -635,7 +635,7 @@ html.covered,html.covered body{overflow:hidden}
         </dl>
         <div class="cta">
           <a class="btn" href="https://www.upwork.com/freelancers/~01c7d9be5eaf65433e">Hire me on Upwork</a>
-          <a class="btn ghost" href="ajlan-dashboard/">See a sample dashboard</a>
+          <a class="btn ghost" href="alajlan-tower-project/">See a sample dashboard</a>
         </div>
       </div>
       <div class="sv-cols">
@@ -864,7 +864,7 @@ function renderStage(){
   const items=p.tabs[tab][1],g=el("div","gal"+(items.some(x=>x[2]==="doc")?" docs":"")+(items.some(x=>x[2]==="tall"||x[2]==="cert")?" tallrow":""));
   items.forEach((it,i)=>{const b=el("button","tile "+(it[2]||""),`<img src="img/${it[0]}.jpg" alt="${it[1]}" loading="lazy"><span>${it[1]}</span>`);b.type="button";b.style.animationDelay=(i*70)+"ms";b.onclick=()=>openLB(items,i);g.append(b)});
   s.append(g);}
-  if(p.dash) s.append(el("a","dash",`<span><b>Al Ajlan Tower owner dashboard</b><small>Contract, variation orders, EOT, HSE, permits, reports and daily site photos in one place</small></span><em>Open live dashboard</em>`)), s.lastChild.href="ajlan-dashboard/";
+  if(p.dash) s.append(el("a","dash",`<span><b>Al Ajlan Tower owner dashboard</b><small>Contract, variation orders, EOT, HSE, permits, reports and daily site photos in one place</small></span><em>Open live dashboard</em>`)), s.lastChild.href="alajlan-tower-project/";
 }
 
 function slideshow(host,items){
