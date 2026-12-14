@@ -15,7 +15,7 @@
 <meta name="description" content="Portfolio of Eng. Ahmed Nada, PMO / Senior Planning Engineer in Riyadh: Primavera P6, Earned Value, Power BI dashboards and project controls on towers, hospitals, resorts and housing in Saudi Arabia and Egypt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: one dark stage. Tower render anchors the hero; projects live in an explorer
    (list left, stage right, tabs for 3D / site / documents); career is drawn as a Gantt chart. */
@@ -489,65 +489,288 @@ html.covered,html.covered body{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<meta name="theme-color" content="#F8FAFC">
+<style>
+/* ===== Light blueprint theme ===== */
+:root{
+  color-scheme:light;
+  --ink:#F8FAFC;--panel:#FFFFFF;--line:#E2E8F0;--text:#172A3A;--mute:#64748B;
+  --stone:#357195;--glass:#1B2B3B;--paper:#F1F5F9;
+  --navy:#172A3A;--navy2:#0F1F2D;--soft:#475569;--tint:#EEF4F9;
+  --display:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;
+  --body:"Inter","Segoe UI",Arial,sans-serif;
+  --mono:"Inter","Segoe UI",Arial,sans-serif;
+  --wrap:1320px;
+  --sh:0 1px 2px rgba(15,23,42,.04),0 14px 34px -20px rgba(15,23,42,.22);
+}
+html{scroll-padding-top:84px}
+body{background:var(--ink);color:var(--soft);font-size:16.5px}
+h1,h2,h3,h4{color:var(--navy);font-stretch:normal}
+b,strong{color:var(--navy)}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.16em}
+.eyebrow::before{display:none}
+.sec-head{align-items:center;text-align:center;gap:10px;margin-bottom:44px}
+.sec-head .eyebrow{justify-content:center}
+.h2{font-size:clamp(28px,3.3vw,42px);font-weight:800;line-height:1.15;letter-spacing:-.025em}
+.sec-head .h2{max-width:24ch}
+
+/* header */
+.nav{background:rgba(255,255,255,.9);border-bottom:1px solid var(--line)}
+.nav .wrap{min-height:70px}
+.brand{gap:14px;color:var(--navy);letter-spacing:0}
+.brand-logo{height:40px}
+.brand-txt{display:flex;flex-direction:column;gap:2px;line-height:1.15;padding-left:14px;border-left:1px solid var(--line)}
+.brand-txt b{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.01em}
+.brand-txt small{font-family:var(--body);font-weight:700;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+.links{font-family:var(--body);font-size:14.5px;font-weight:500;letter-spacing:0;text-transform:none;gap:4px 26px}
+.links a{color:var(--soft)}
+.links a:hover{color:var(--navy)}
+
+/* buttons */
+.btn{min-height:48px;padding:0 22px;border:1px solid var(--navy);border-radius:10px;background:var(--navy);color:#fff;font-family:var(--display);font-weight:700;font-size:15px;box-shadow:0 10px 22px -14px rgba(23,42,58,.7)}
+.btn:hover{background:var(--navy2);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--navy);border-color:#CBD5E1;box-shadow:none}
+.btn.ghost:hover{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn.sm{min-height:40px;padding:0 16px;font-family:var(--display);font-size:14px;letter-spacing:0;text-transform:none}
+
+/* hero */
+.hero{border-bottom:0;background:
+  radial-gradient(640px 340px at 68% 4%,rgba(53,113,149,.17),transparent 70%),
+  radial-gradient(520px 320px at 24% 92%,rgba(53,113,149,.10),transparent 70%)}
+.hero::before{opacity:1;background:
+  linear-gradient(rgba(23,42,58,.075) 1px,transparent 1px) 0 0/100% 96px,
+  linear-gradient(90deg,rgba(23,42,58,.075) 1px,transparent 1px) 0 0/96px 100%,
+  linear-gradient(rgba(23,42,58,.035) 1px,transparent 1px) 0 0/100% 24px,
+  linear-gradient(90deg,rgba(23,42,58,.035) 1px,transparent 1px) 0 0/24px 100%;
+  -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;padding-top:72px;padding-bottom:64px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border:1px solid #C9D8E4;border-radius:999px;background:rgba(255,255,255,.85);font-weight:600;font-size:14px;line-height:1.3;color:var(--navy);text-align:left}
+.pill img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.hero h1{font-size:clamp(36px,5.1vw,64px);font-weight:800;line-height:1.06;letter-spacing:-.035em;text-transform:none;max-width:17ch}
+.hero h1 em{font-style:normal;color:var(--stone);-webkit-text-stroke:0}
+.hero .lead{max-width:58ch;font-size:clamp(16.5px,1.5vw,19px);color:var(--soft)}
+.hero .cta{justify-content:center}
+.hero .meta{justify-content:center;font-family:var(--body);font-size:13.5px}
+.meta b{color:var(--navy);font-weight:600}
+.statcard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,940px);margin-top:14px;padding:20px 8px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+.statcard .stat{padding:4px 18px;align-items:center;text-align:center;gap:6px}
+.statcard .stat+.stat{padding-left:18px;border-left:1px solid var(--line);border-top:0}
+.stat b{font-weight:800;font-size:clamp(26px,2.8vw,34px);letter-spacing:-.02em}
+.stat b i{color:var(--stone)}
+.stat>span{font-size:13.5px;line-height:1.35}
+
+/* sections and cards */
+section.block{padding:88px 0}
+.plist{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;box-shadow:var(--sh)}
+.plist button{padding:16px 16px 16px 14px}
+.plist button:last-child{border-bottom:0}
+.plist button:hover{padding-left:18px}
+.plist button[aria-selected="true"]{padding-left:18px;background:var(--tint);box-shadow:inset 3px 0 0 var(--stone)}
+.plist button b{color:var(--navy);font-weight:700}
+.plist button[aria-selected="true"] i,.plist button[aria-selected="true"] b{color:var(--stone)}
+.stage{border-radius:20px;box-shadow:var(--sh)}
+.stage h3{letter-spacing:-.025em}
+.stage .sum,.sv-lead{color:var(--soft)}
+.facts dd{color:var(--navy)}
+.wins li{background:var(--ink);border-radius:12px;color:var(--soft)}
+.wins li::before{background:var(--stone);border-radius:2px}
+.tabs button{border-color:#CBD5E1;border-radius:999px;background:#fff;font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--soft)}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px}
+.tile.doc{background:var(--paper)}
+.tile.doc img{box-shadow:0 6px 18px rgba(15,23,42,.12)}
+.tile::after{background:rgba(23,42,58,.9);color:#fff;border-radius:6px}
+.dash{border-color:#BCD0DF;border-radius:14px;background:var(--tint);color:var(--navy)}
+.dash em{color:var(--stone);font-weight:700}
+.g-cert{border-radius:6px}
+.g-cert:hover{color:#fff}
+.g-bar.now{background:repeating-linear-gradient(135deg,var(--glass) 0 8px,#4B6B86 8px 16px)}
+.ss-chrome{background:var(--paper);border-radius:10px 10px 0 0}
+.ss-arrow{border-color:#CBD5E1;border-radius:10px;background:#fff}
+.ss-dots button{background:#CBD5E1;border-radius:3px}
+.dv{border-radius:16px;background:radial-gradient(700px 320px at 30% 0,rgba(53,113,149,.14),transparent 70%),var(--paper)}
+.dv-mon{background:#0F1B26;border-color:#24384A;box-shadow:0 34px 60px -28px rgba(23,42,58,.55)}
+.dv-top{color:#9FB1C1}
+.dv-top em{color:#8FBBDA}
+.dv-top em::before{background:#8FBBDA}
+.dv-top i{background:#3A5166}
+.dv-prog{background:#24384A}
+.dv-prog i{background:linear-gradient(90deg,#8FBBDA,var(--stone))}
+.dv-stand{background:linear-gradient(#CBD5E1,#94A3B8)}
+.dv-base{background:#94A3B8}
+.dv-cap{color:var(--navy)}
+.dv-list button{background:#fff;border-radius:10px}
+.dv-list button:hover{border-color:#94A3B8}
+.dv-list img{border-radius:6px}
+.dv-list button[aria-current="true"]{border-color:var(--stone);background:var(--tint)}
+
+/* career */
+.ci-sum{border-radius:16px;box-shadow:var(--sh)}
+.ci-big b{color:var(--navy);font-weight:800}
+.ci-splitbar i{border-radius:4px}
+.ci .e,.ci-leg .e{background:#7FA8C4}
+.ci-leg i{border-radius:3px}
+.ci-stages li{background:linear-gradient(90deg,#E9F0F6,#F3F7FA)}
+.ci-stages li:last-child{background:linear-gradient(90deg,#172A3A,#27445C)}
+.ci-stages li:last-child small{color:#8FBBDA}
+.ci-stages li:last-child b{color:#fff}
+.ci-stages li:last-child span{color:#C3D0DC}
+.ci-line::before{background:linear-gradient(var(--glass),#7FA8C4)}
+.ci-card{border-radius:14px;box-shadow:var(--sh)}
+.ci-card:hover{border-color:#B6C6D4}
+.ci-item.e .ci-card{border-top-color:#7FA8C4}
+.ci-item.e .ci-node{border-color:#7FA8C4}
+.ci-dur{background:var(--paper);border-radius:999px;color:var(--soft)}
+.ci-node{background:#fff}
+.ci-node b{color:var(--navy)}
+.lg{border:1px solid var(--line);border-radius:8px}
+.lg.mono{border-radius:8px}
+
+/* places */
+.pl-country{border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.pl-country.k>header{background:linear-gradient(180deg,#EAF0F5,transparent)}
+.pl-country.e>header{border-top-color:#7FA8C4;background:linear-gradient(180deg,#EEF4F9,transparent)}
+.pl-country.e header p b{color:var(--stone)}
+.pl-pin{background:var(--paper)}
+.pl-top h4{color:var(--navy)}
+.pl-top span{background:var(--paper);border-radius:999px;color:var(--soft)}
+.pl-body li button{border-color:#CBD5E1;border-radius:8px;background:#fff;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--navy)}
+.pl-body li button:hover{border-color:var(--navy);color:var(--navy)}
+
+/* services */
+.sv{grid-template-columns:1fr;gap:36px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.sv-head{position:static;align-items:center;text-align:center;max-width:800px;margin:0 auto;gap:16px}
+.sv-head .eyebrow{justify-content:center}
+.sv-head .h2{font-size:clamp(28px,3.3vw,42px)}
+.sv-head .cta{justify-content:center}
+.sv-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;border:0;padding:0}
+.sv-meta div{display:flex;align-items:baseline;gap:8px;padding:8px 16px;border:1px solid #C9D8E4;border-radius:999px;background:#fff}
+.sv-meta dt{font-size:11px;font-weight:600}
+.sv-meta dd{margin:0;font-size:15px;color:var(--navy)}
+.sv-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.sv-group{gap:0;border:1px solid var(--line);border-radius:16px;padding:24px 24px 10px;background:#fff}
+.sv-group h3,.sv-group.alt h3{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em;text-transform:none;color:var(--navy);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sv-group li{grid-template-columns:26px 1fr;padding:13px 0}
+.sv-group li:last-child{border-bottom:0}
+.sv-group li:hover{padding-left:0;background:none}
+.sv-group li::before{content:"";width:16px;height:16px;margin-top:5px;padding:0;background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23357195' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5'/%3E%3C/svg%3E")}
+.sv-group li b{font-size:16.5px;color:var(--navy)}
+.sv-group.alt{background:var(--navy);border-color:var(--navy);box-shadow:0 26px 44px -26px rgba(23,42,58,.75)}
+.sv-group.alt h3{color:#fff;border-color:rgba(255,255,255,.16)}
+.sv-group.alt li{border-color:rgba(255,255,255,.14)}
+.sv-group.alt li b{color:#fff}
+.sv-group.alt li span{color:#B8C7D4}
+.sv-group.alt li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238FBBDA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5'/%3E%3C/svg%3E")}
+
+/* credentials */
+.card{border-radius:16px;box-shadow:var(--sh)}
+.card h3{color:var(--stone);font-weight:800}
+.card li{color:var(--soft)}
+.sce{background:linear-gradient(135deg,#E6EFF6,transparent 60%),#fff}
+.chips span{border-color:#CBD5E1;border-radius:999px;background:var(--ink);color:var(--navy);font-weight:500}
+
+/* contact card */
+.cq{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);max-width:1020px;margin:0 auto;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--sh)}
+.cq-left{display:flex;flex-direction:column;gap:18px;padding:40px;background:var(--navy);color:#C8D5E0}
+.cq-left .eyebrow{color:#8FBBDA}
+.cq-left h2{color:#fff;font-size:clamp(26px,2.6vw,34px);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.cq-rows{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.cq-rows li{display:flex;align-items:flex-start;gap:12px;font-size:15.5px}
+.cq-rows svg{width:18px;height:18px;flex:none;margin-top:3px;fill:none;stroke:#8FBBDA;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cq-rows a,.cq-rows b{color:#fff;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.cq-rows a:hover{text-decoration:underline}
+.cq-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.cq-social a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.24);border-radius:10px;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.cq-social a:hover{background:rgba(255,255,255,.1)}
+.cq-right{display:flex;flex-direction:column;gap:16px;padding:40px}
+.cq-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.cq-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--navy)}
+.cq-form .full{grid-column:1/-1}
+.cq-form input,.cq-form select,.cq-form textarea{width:100%;min-height:46px;padding:11px 12px;border:1px solid #CBD5E1;border-radius:10px;background:var(--ink);font:inherit;font-weight:400;font-size:15px;color:var(--navy)}
+.cq-form textarea{min-height:120px;resize:vertical}
+.cq-form input:focus,.cq-form select:focus,.cq-form textarea:focus{outline:2px solid var(--stone);outline-offset:1px;background:#fff}
+.cq-form .btn{justify-content:center;width:100%}
+.cq-note{font-size:13px;color:var(--mute)}
+.cq-cv{display:flex;flex-wrap:wrap;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+
+/* footer */
+.foot{background:#13222F;color:#9FB1C1}
+.foot .wrap{display:flex;flex-direction:column;gap:22px;padding-top:44px;padding-bottom:28px}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.foot-brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.foot-brand img{height:42px;width:auto}
+.foot-brand b{display:block;font-family:var(--display);font-weight:800;font-size:17px;color:#fff}
+.foot-brand small{font-size:12.5px;color:#9FB1C1}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14.5px;font-weight:500}
+.foot-links a{padding:8px 0;color:#C8D5E0;text-decoration:none}
+.foot-links a:hover{color:#fff}
+.foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
+
+/* image viewer stays dark */
+.lb{color:#E8EEF3}
+.lb-bar{color:#B7C4CF}
+.lb button{border-color:#64748B;border-radius:8px;color:#E8EEF3}
+.lb button:hover{border-color:#fff;color:#fff}
+
+@media (min-width:1101px){body{font-size:17px}}
+@media (max-width:920px){
+  .hero .wrap{padding-top:48px;padding-bottom:44px}
+  .statcard{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .statcard .stat:nth-child(odd){border-left:0;padding-left:18px}
+  .plist{border:0;border-radius:0;background:none;box-shadow:none;overflow-x:auto}
+  .plist button{border-radius:12px;background:#fff}
+  .plist button:last-child{border-bottom:1px solid var(--line)}
+  .cq{grid-template-columns:1fr}
+  .sv-cols{grid-template-columns:1fr}
+  .cq-left,.cq-right{padding:28px 22px}
+  section.block{padding:60px 0}
+}
+@media (max-width:640px){
+  .nav .wrap{padding-top:8px;padding-bottom:8px}
+  .links{gap:2px 16px;font-size:13.5px}
+  .brand-txt small{display:none}
+  .cq-form{grid-template-columns:1fr}
+  .sv-group{padding:20px 18px 8px}
+  .pill{font-size:13px}
+}
+</style>
 </head>
 <body>
 
-<div class="cover" id="cover">
-  <canvas class="cm-fx" aria-hidden="true"></canvas>
-  <div class="cm">
-    <div class="cm-info"><svg class="cm-tower" viewBox="0 0 120 200" aria-hidden="true"><path class="o" pathLength="1" d="M8,196 H112 M30,196 L38,70 L84,62 L92,196 M58,67 V20 H78 V41 M62,66 V41 Q73,31 84,41 V62"/><line class="f" style="--i:0" x1="31.0" y1="180" x2="91.0" y2="180"/><line class="f" style="--i:1" x1="32.0" y1="164" x2="90.1" y2="164"/><line class="f" style="--i:2" x1="33.0" y1="148" x2="89.1" y2="148"/><line class="f" style="--i:3" x1="34.1" y1="132" x2="88.2" y2="132"/><line class="f" style="--i:4" x1="35.1" y1="116" x2="87.2" y2="116"/><line class="f" style="--i:5" x1="36.1" y1="100" x2="86.3" y2="100"/><line class="f" style="--i:6" x1="37.1" y1="84" x2="85.3" y2="84"/><circle class="b" cx="68" cy="13" r="2"/></svg></div>
-    <p class="cm-top cm-a" style="--d:.1s">Portfolio</p>
-    <div class="cm-id cm-a" style="--d:.3s"><span class="cm-pic"><img src="img/me.jpg" alt="Ahmed Aly Ahmed Nada" width="400" height="400"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1"/></svg></span><h1 class="cm-name">Ahmed Aly Ahmed Nada</h1></div>
-    <div class="cm-dim cm-a" style="--d:.6s" role="img" aria-label="15+ years of experience"><i class="l"></i><span class="cm-yr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk" cx="50" cy="50" r="38.197"/><circle class="tk5" cx="50" cy="50" r="38.197"/><circle class="tr" cx="50" cy="50" r="47"/><circle class="ar" pathLength="1" cx="50" cy="50" r="47"/><circle class="or" cx="50" cy="3" r="2.3"/></svg><b><span id="yrs">15</span><u>+</u></b><em>Years</em></span><i class="r"></i></div>
-    <div class="cm-role cm-a" style="--d:.7s"><svg class="cm-ico" viewBox="0 0 58 58" aria-hidden="true"><path class="gd" d="M15 11V47M25 11V47M35 11V47M45 11V47"/><rect class="br" style="--i:0" x="10" y="13" width="19" height="6.5" rx="3.25" fill="#4FB7AE"/><rect class="br" style="--i:1" x="18" y="22.5" width="23" height="6.5" rx="3.25" fill="#E2B981"/><rect class="br" style="--i:2" x="27" y="32" width="21" height="6.5" rx="3.25" fill="#E8705F"/><path class="ms" d="M43.5 40.5l4.5 4.5-4.5 4.5-4.5-4.5z" fill="#F4F1EA"/><path class="dd" d="M31 9V50"/></svg><p class="cm-rt"><b>PMO / Senior Planning Engineer</b><span>Project Controls &amp; Data Analytics</span></p></div>
-    <div class="cm-act"><button class="cm-btn cm-enter cm-a" style="--d:1.5s" type="button" id="enter"><span>Enter Portfolio</span><i aria-hidden="true">→</i></button><a class="cm-btn cm-in cm-a" style="--d:1.7s" href="https://www.linkedin.com/in/engahmednada" target="_blank" rel="noopener" aria-label="LinkedIn profile of Ahmed Nada (opens in a new tab)"><span><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="4"/><circle cx="10" cy="8" r="2.6"/><path d="M5.2 15.2c.7-2.6 2.5-3.8 4.8-3.8s4.1 1.2 4.8 3.8"/></svg>LinkedIn</span><i aria-hidden="true">↗</i></a></div>
-  </div>
-</div>
-
 <header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top"><img class="brand-logo" src="img/logo-an.png" alt="AN logo">AHMED NADA</a>
-    <nav class="links" aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#places">Places</a>
-      <a href="#services">Services</a>
-      <a href="#career">Career</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#contact">Contact</a>
-      <button class="btn sm" type="button" data-cv>View CV</button>
-    </nav>
-  </div>
+ <div class="wrap">
+ <a class="brand" href="#top"><img class="brand-logo" src="img/logo-an-navy.png" alt="AN logo" width="622" height="408"><div class="brand-txt"><b>Ahmed Nada</b><small>PMO · Planning · Controls</small></div></a>
+ <nav class="links" aria-label="Sections">
+ <a href="#projects">Projects</a>
+ <a href="#places">Places</a>
+ <a href="#services">Services</a>
+ <a href="#career">Career</a>
+ <a href="#credentials">Credentials</a>
+ <a href="#contact">Contact</a>
+ <button class="btn sm" type="button" data-cv>View CV</button>
+ </nav>
+ </div>
 </header>
 
 <main id="top">
 <section class="hero">
-  <div class="wrap">
-    <div class="hero-text">
-      <p class="eyebrow">Portfolio · Riyadh · 2026</p>
-      <div class="who"><img src="img/me.jpg" alt="Portrait of Ahmed Aly Ahmed Nada" width="400" height="400"><h1>Ahmed <em>Aly</em><br>Ahmed Nada</h1></div>
-      <p class="role">PMO / Senior Planning Engineer · Project Controls &amp; Data Analytics</p>
-      <p class="lead">I keep construction projects honest: schedules that match the site, quantities measured from the drawings, and reports owners can act on. 15 years across towers, hospitals, resorts and housing in Saudi Arabia and Egypt.</p>
-      <div class="cta">
-        <a class="btn" href="#projects">Explore the projects</a>
-        <button class="btn ghost" type="button" data-cv>View my CV</button>
-        <a class="btn ghost" href="https://www.linkedin.com/in/engahmednada">LinkedIn</a>
-      </div>
-      <p class="meta"><span>SCE accredited <b>No. 200060</b></span><span>Now at <b>Al Ajlan Tower</b></span><span><b>ahmednada@pmoplanner.com</b></span></p>
-    </div>
-    <figure class="tower" style="margin:0">
-      <img src="img/ajlan-3d-hero.jpg" alt="3D visualization of Al Ajlan Tower on King Fahd Road, Riyadh">
-      <figcaption><span>Current project · 3D visualization</span>Al Ajlan Tower, King Fahd Road, Riyadh</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="stats" aria-label="Key figures">
-  <div class="wrap">
-    <div class="stat"><b><span data-count="15">15</span><i>+</i></b><span>years in construction and consultancy</span></div>
-    <div class="stat"><b><span data-count="132">132</span></b><span>projects planned at KFMC and Cluster 2</span></div>
-    <div class="stat"><b><span data-count="171">171</span><i>M</i></b><span>SAR portfolio budget under control</span></div>
-    <div class="stat"><b><span data-count="2">2</span></b><span>management awards, 2023 and 2024</span></div>
-  </div>
+ <div class="wrap">
+ <p class="pill"><img src="img/me.jpg" alt="" width="64" height="64">Ahmed Aly Ahmed Nada · PMO / Senior Planning Engineer</p>
+ <h1>Planning &amp; Project Controls for <em>Major Construction Projects</em></h1>
+ <p class="lead">I keep construction projects honest: schedules that match the site, quantities measured from the drawings, and reports owners can act on. 15 years across towers, hospitals, resorts and housing in Saudi Arabia and Egypt.</p>
+ <div class="cta">
+ <a class="btn" href="#projects">Explore the projects <span aria-hidden="true">→</span></a>
+ <button class="btn ghost" type="button" data-cv>View my CV</button>
+ <a class="btn ghost" href="https://www.linkedin.com/in/engahmednada">LinkedIn</a>
+ </div>
+ <div class="statcard" aria-label="Key figures">
+ <div class="stat"><b><span data-count="15">15</span><i>+</i></b><span>years in construction and consultancy</span></div>
+ <div class="stat"><b><span data-count="132">132</span></b><span>projects planned at KFMC and Cluster 2</span></div>
+ <div class="stat"><b><span data-count="171">171</span><i>M</i></b><span>SAR portfolio budget under control</span></div>
+ <div class="stat"><b><span data-count="2">2</span></b><span>management awards, 2023 and 2024</span></div>
+ </div>
+ <p class="meta"><span>SCE accredited <b>No. 200060</b></span><span>Now at <b>Al Ajlan Tower</b>, Riyadh</span><span><b>ahmednada@pmoplanner.com</b></span></p>
+ </div>
 </section>
 
 <section class="block" id="projects">
@@ -721,19 +944,43 @@ html.covered,html.covered body{overflow:hidden}
     </div>
   </div>
 </section>
+<section class="block" id="contact" style="padding-top:0">
+ <div class="wrap">
+ <div class="cq">
+ <div class="cq-left">
+ <p class="eyebrow">Contact</p>
+ <h2>Let's plan your next project.</h2>
+ <p>Planning, project controls, quantities or reporting: tell me what you need and I will reply by email.</p>
+ <ul class="cq-rows">
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:ahmednada@pmoplanner.com">ahmednada@pmoplanner.com</a></li>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg><b>+966 598 487 065</b></li>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Riyadh, Saudi Arabia</b></li>
+ </ul>
+ <div class="cq-social"><a href="https://www.linkedin.com/in/engahmednada">LinkedIn</a><a href="https://www.upwork.com/freelancers/~01c7d9be5eaf65433e">Upwork</a></div>
+ </div>
+ <div class="cq-right">
+ <form class="cq-form" id="cq-form">
+ <label>Full name<input name="name" type="text" autocomplete="name" required></label>
+ <label>Email<input name="email" type="email" autocomplete="email" required></label>
+ <label class="full">I need help with<select name="topic"><option>Planning &amp; scheduling</option><option>Quantity take-off &amp; BOQ</option><option>Progress reports &amp; dashboards</option><option>A full-time role</option><option>Something else</option></select></label>
+ <label class="full">Message<textarea name="msg" required></textarea></label>
+ <button class="btn full" type="submit">Send by email <span aria-hidden="true">→</span></button>
+ </form>
+ <p class="cq-note">This opens your email app with the message ready to send.</p>
+ <div class="cq-cv"><button class="btn ghost" type="button" data-cv>View my CV</button><a class="btn ghost" href="assets/Ahmed_Nada_CV_PMO_Planning_Engineer.pdf" download>Download CV (PDF)</a></div>
+ </div>
+ </div>
+ </div>
+</section>
 </main>
-
-<footer class="contact" id="contact">
-  <div class="wrap">
-    <p class="eyebrow">Contact</p>
-    <h2>Let's plan your <em>next project.</em></h2>
-    <div class="cta"><button class="btn" type="button" data-cv>View my CV</button><a class="btn ghost" href="assets/Ahmed_Nada_CV_PMO_Planning_Engineer.pdf" download>Download CV (PDF)</a><a class="btn ghost" href="https://www.linkedin.com/in/engahmednada">Open LinkedIn</a></div>
-    <div class="c-rows">
-      <div><small>Email</small><a href="mailto:ahmednada@pmoplanner.com">ahmednada@pmoplanner.com</a></div>
-      <div><small>Mobile</small><b>+966 598 487 065</b></div>
-      <div><small>Location</small><b>Riyadh, Saudi Arabia</b></div>
-    </div>
-  </div>
+<footer class="foot">
+ <div class="wrap">
+ <div class="foot-top">
+ <a class="foot-brand" href="#top"><img src="img/logo-an-white.png" alt="AN logo" width="622" height="408"><span><b>Ahmed Nada</b><small>PMO / Senior Planning Engineer</small></span></a>
+ <nav class="foot-links" aria-label="Footer"><a href="#projects">Projects</a><a href="#places">Places</a><a href="#services">Services</a><a href="#career">Career</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+ </div>
+ <div class="foot-bot"><span>© 2026 Ahmed Nada</span><span>Riyadh, Saudi Arabia</span></div>
+ </div>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -954,6 +1201,11 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{cur=+b.dataset.
   root.innerHTML=h;
   root.querySelectorAll(".ci-btn").forEach(s=>{const c=JC[s.dataset.c];if(!c){s.remove();return}const b=el("button","g-cert",c.length>1?"View awards":"View certificate");b.type="button";b.style.margin="0";b.onclick=()=>openLB(c,0);s.append(b)});
 })();
+</script>
+<script>
+document.getElementById("cq-form").addEventListener("submit",function(e){e.preventDefault();var f=e.target,v=function(n){return f.elements[n].value.trim()};
+var subject="Portfolio enquiry: "+v("topic")+" - "+v("name"),body=v("msg")+"\n\n"+v("name")+"\n"+v("email");
+location.href="mailto:ahmednada@pmoplanner.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)});
 </script>
 </body>
 </html>
