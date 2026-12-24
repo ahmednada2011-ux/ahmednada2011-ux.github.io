@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#23597e">
+<title>برج العجلان 3D</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2323597e'/%3E%3Cpath d='M9 27 11 11h2V5h7v6h1l2 16z' fill='%23fff'/%3E%3Cpath d='M10 19h12v3H10z' fill='%23c8871f'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"></head>
+<body class="tower">
+<div id="gate"><button class="lang" type="button" data-w="lang"></button><form id="login"><h1 data-w="title"></h1><p data-w="sub"></p><label for="pw" data-w="pw"></label><input id="pw" type="password" autocomplete="current-password" dir="ltr" required><button type="submit" data-w="open"></button><p id="msg" role="alert"></p></form></div>
+<div id="app">
+ <nav id="side"><button id="all" type="button" data-w="all"></button><div id="pick"></div></nav>
+ <main id="stage"><canvas id="view"></canvas>
+  <div id="top"><div><h1 id="name"></h1><p id="facts"></p></div><div id="tools"><div class="seg"><button id="v3" type="button" aria-pressed="true" data-w="v3"></button><button id="vp" type="button" aria-pressed="false" data-w="vp"></button></div><button id="ghost" type="button" aria-pressed="false" data-w="ghost"></button><button id="color" type="button" aria-pressed="false" data-w="color"></button></div></div>
+  <div id="card" hidden></div>
+  <div id="slice"><label for="cut" data-w="cut"></label><input id="cut" type="range" min="4" max="100" value="100" dir="ltr"><span id="cutv"></span></div>
+  <div id="busy" role="status" hidden></div><button id="sheet" type="button" aria-expanded="false" data-w="disc"></button></main>
+ <aside id="panel"><div id="tabs" role="tablist"><button type="button" role="tab" data-t="disc" data-w="disc"></button><button type="button" role="tab" data-t="qty" data-w="qty"></button></div><div id="body"></div><footer id="foot"><p data-w="note"></p><div><button class="lang" type="button" data-w="lang"></button><button id="out" type="button" data-w="out"></button></div></footer></aside>
+</div><script type="module" src="app.js"></script></body></html>
